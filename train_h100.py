@@ -28,8 +28,8 @@ CONFIG = bdh.BDHConfig(n_layer=6, n_embd=512, n_head=4,
                        mlp_internal_dim_multiplier=128, vocab_size=256)
 BLOCK = 512
 MICRO_BATCH = 16          # per forward pass; lower to 8 if OOM
-ACCUM = 4                 # effective batch = 64 sequences = 65,536 bytes/step
-MAX_STEPS = 180_000       # ~11.8B bytes total
+ACCUM = 4                 # effective batch = 64 sequences = 32,768 bytes/step
+MAX_STEPS = 165_000       # ~5.4B bytes total
 PEAK_LR = 1e-3
 WARMUP = 2_000
 MIN_LR = 1e-4
