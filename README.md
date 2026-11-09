@@ -24,7 +24,7 @@ Checkpoints are on Hugging Face: https://huggingface.co/collections/d3vmeh/small
 | `train_scale.py` | the trainer for the 25M and 50M pairs (also trains the matched rotary transformer with `MODEL=gpt`) |
 | `train_100m.py`, `train_h100.py` | the two 100M pretraining scripts (BPE on a 4090, bytes on an H100) |
 | `tune_spans.py` | the chat tune: standard next-token training with loss only on the assistant's spans |
-| `scope_graph.html` | a self-contained visualizer of 203 LLM-labeled neurons of the BPE-100M model and the learned wiring among them.|
+| `scope/scope_graph.html` | a self-contained visualizer of 203 LLM-labeled neurons of the BPE-100M model and the learned wiring among them.|
 | `results/` | the raw result files every number below comes from |
 | `figs/` | the three figures below, made from `results/` |
 
@@ -53,9 +53,9 @@ Other things I measured:
   through 4,096 positions (`streaming.py`, `test_window_long.py`). I have not yet tested past 4,096 positions.
 
 <p align="center"><img src="figs/streaming_cost.png" width="420" alt="Milliseconds per new position against context length: full recompute grows from 81 ms at 128 positions to 7.9 s at 4,096, streaming stays at 45 ms"></p>
-- Every base model stores a planted fact (the planted word becomes thousands of times more likely),
+- Every base model stores a planted fact (the planted word becomes hundreds to tens of thousands of times more likely),
   but the byte bases mostly cannot repeat it back when asked. Tuning on questions whose answers sit earlier in the
-  context raises recall at 128 characters from 20 % to 97 % for the byte model (`needle.py`).
+  context raises recall at 128 characters from 17 % to 93 % for the byte model (`needle.py`).
 - Running a model with more or fewer passes than it was trained weakens inference at every size I tested: six passes
   is the minimum on a grid of 2 to 16 (`pulse_experiment.py`).
 
